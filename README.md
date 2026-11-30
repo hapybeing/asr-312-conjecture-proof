@@ -1,6 +1,7 @@
 # Proof of Conjecture 4.5 of Höngesberg–Konvalinka–Linusson (`arXiv:2610.07442`)
 
 [![Verify Proof and Build Preprint](https://github.com/hapybeing/asr-312-conjecture-proof/actions/workflows/verify.yml/badge.svg)](https://github.com/hapybeing/asr-312-conjecture-proof/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24681932.svg)](https://doi.org/10.5281/zenodo.24681932)
 
 This repository contains a complete, self-contained proof and independent Python/SymPy + first-principles verification of **Conjecture 4.5** of Hans Höngesberg, Matjaž Konvalinka, and Svante Linusson, *"Pattern avoidance in alternating sign rectangles I: Extended avoidance"* ([`arXiv:2610.07442`](https://arxiv.org/abs/2610.07442), October 5, 2026).
 
@@ -24,7 +25,7 @@ $$S_{r,k,d}^{312} = \sum_{i=1}^{d} 2^{i-1} \binom{k}{i} \left(\binom{r-2}{d-i} -
 
 ## Repository Contents
 
-- `proof_asr312_conj45.tex` — Publication-grade LaTeX preprint (compiles cleanly with `pdflatex` and `lualatex`).
+- `proof_asr312_conj45.tex` — Publication-grade LaTeX preprint (compiles cleanly with `pdflatex` and `lualatex`; compiled PDF attached to [Release v1.0.0](https://github.com/hapybeing/asr-312-conjecture-proof/releases/tag/v1.0.0)).
 - `verify_asr312.py` — Independent Python/SymPy symbolic verification + 3,311-triple recurrence check + first-principles backtracking enumeration of $312$-avoiding ASMs/ASRs.
 - `.github/workflows/verify.yml` — GitHub Actions CI running `verify_asr312.py` and building `proof_asr312_conj45.pdf`.
 - `.zenodo.json` & `CITATION.cff` — Metadata for Zenodo DOI archiving and citation.
@@ -36,6 +37,10 @@ $$S_{r,k,d}^{312} = \sum_{i=1}^{d} 2^{i-1} \binom{k}{i} \left(\binom{r-2}{d-i} -
 pip install sympy
 python3 verify_asr312.py
 ```
+
+## Citation
+
+Gaurang Kumar (2026). *Proof of the Closed-Form Enumeration Conjecture for Extendably 312-Avoiding Alternating Sign Rectangles*. Zenodo. Concept DOI: [10.5281/zenodo.24681932](https://doi.org/10.5281/zenodo.24681932) (v1.0.0: [10.5281/zenodo.24681933](https://doi.org/10.5281/zenodo.24681933)).
 
 ## License
 

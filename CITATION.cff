@@ -8,6 +8,7 @@ authors:
     email: "gaurangk.inbox@gmail.com"
 date-released: "2026-11-30"
 version: "1.0.0"
+doi: "10.5281/zenodo.24681932"
 repository-code: "https://github.com/hapybeing/asr-312-conjecture-proof"
 license: MIT
 keywords:

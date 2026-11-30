@@ -1,9 +1,8 @@
 === OEIS A268208 SUBMISSION SNIPPETS (Pure ASCII, Android Copy-Paste Safe) ===
 Target: https://oeis.org/A268208
-(Replace <ZENODO_DOI_URL> with your Zenodo Concept DOI URL after creating GitHub Release v1.0.0, e.g., https://doi.org/10.5281/zenodo.XXXXXXX)
 
 1) LINKS section (keep b-file on Line 1; insert alphabetically under K):
-Gaurang Kumar, <a href="<ZENODO_DOI_URL>">Proof of the Closed-Form Enumeration Conjecture for Extendably 312-Avoiding Alternating Sign Rectangles</a>, Zenodo (2026).
+Gaurang Kumar, <a href="https://doi.org/10.5281/zenodo.24681932">Proof of the Closed-Form Enumeration Conjecture for Extendably 312-Avoiding Alternating Sign Rectangles</a>, Zenodo (2026).
 
 2) FORMULA section (single line; append to FORMULA):
 G.f.: ((1 + x*S(x))/2)*(S(x)^2 + 1), where S(x) = (1 - x - sqrt(1 - 6*x + x^2))/(2*x) is the g.f. of A006318 (proves Conjecture 4.5 of Hongesberg-Konvalinka-Linusson, arXiv:2610.07442, at r=d, k=r+2). - ~~~~
@@ -21,8 +20,8 @@ I enjoyed reading your recent preprint "Pattern avoidance in alternating sign re
 and verifies Propositions 4.2, 4.3, and Theorem 4.4 directly from the Schroder quadratic equation t*S(t)^2 + (t-1)*S(t) + 1 = 0. As corollaries, this also gives the exact trivariate generating function and the slice generating functions G_{0,m}(t) = ((1+t*S(t))/2)*(S(t)^m + 1) (matching A006318 and A268208).
 
 The preprint (LaTeX + PDF) and an independent Python/SymPy + brute-force verification script are archived at:
+- Zenodo DOI: https://doi.org/10.5281/zenodo.24681932
 - GitHub: https://github.com/hapybeing/asr-312-conjecture-proof
-- Zenodo DOI: <ZENODO_DOI_URL>
 
 I would be delighted to hear any feedback or comments you may have.
 
