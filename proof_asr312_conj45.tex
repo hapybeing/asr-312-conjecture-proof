@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,62,115}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Proof of the Closed-Form Enumeration Conjecture for Extendably 312-Avoiding Alternating Sign Rectangles},
+  pdfauthor={Gaurang Kumar}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sch}{\mathrm{Sch}}
+\newcommand{\ASR}{\mathrm{ASR}}
+\newcommand{\ASM}{\mathrm{ASM}}
+
+\title{\textbf{Proof of the Closed-Form Enumeration Conjecture for Extendably $312$-Avoiding Alternating Sign Rectangles}}
+\author{Gaurang Kumar\\\small\texttt{gaurangk.inbox@gmail.com}}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~4.5 of H\"ongesberg, Konvalinka, and Linusson (2026), establishing a closed-form enumeration formula for $S_{r,k,d}^{312}$, the number of $r \times k$ alternating sign rectangles with $d$ nonempty rows that extendably avoid the pattern $312$. Our proof extracts the generating function in $d$ for fixed $(r,k)$ in closed algebraic form and applies Lagrange--B\"urmann inversion along the invariant diagonal coordinates $(p,q) = (r-d, k-d)$. A cancellation between the Lagrange Jacobian and the factor $(1-2z^2)$, together with a quadratic radical transformation into the Schr\"oder discriminant $\sqrt{1-6t+t^2}$, collapses the diagonal generating function to a two-term expression in the large Schr\"oder generating function $S(t)$. All three defining recurrences (Propositions~4.2, 4.3 and Theorem~4.4 of H\"ongesberg--Konvalinka--Linusson) then follow directly from the single quadratic identity $tS(t)^2 + (t-1)S(t) + 1 = 0$. As immediate corollaries, we obtain the exact trivariate generating function for $S_{r,k,d}^{312}$ and a compact closed-form generating function for every row-complete diagonal slice $S_{r,r+m,r}^{312}$, unifying the large Schr\"oder numbers (\href{https://oeis.org/A006318}{OEIS A006318}) and vertically non-crossing Delannoy paths (\href{https://oeis.org/A268208}{OEIS A268208}).
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 05A05, 05A15, 05A19.\\
+\textbf{Keywords:} Alternating sign rectangles, alternating sign matrices, pattern avoidance, Schr\"oder numbers, Lagrange inversion, generating functions, OEIS A006318, A268208.
+
+\section{Introduction and Main Results}
+
+Alternating sign matrices (ASMs) and their pattern-avoiding subclasses have been studied extensively since Johansson and Linusson~\cite{JL07} proved that $n \times n$ ASMs avoiding any single pattern in $\{312, 132, 213, 231\}$ are enumerated by the large Schr\"oder number $\Sch_{n-1}$ (\href{https://oeis.org/A006318}{OEIS A006318}). Recently, H\"ongesberg, Konvalinka, and Linusson~\cite{HKL26} introduced \emph{extendable pattern avoidance} for \emph{alternating sign rectangles} (ASRs): an $r \times k$ matrix over $\{-1,0,1\}$ is an ASR if nonzero entries alternate in sign along every row and column, every nonempty row starts and ends with $1$, and every nonempty column starts from the top with $1$. An ASR \emph{extendably avoids} a permutation pattern $\pi$ if it occurs as the upper-left $r \times k$ submatrix of at least one square $\pi$-avoiding ASM.
+
+Let $S_{r,k,d}^{312}$ denote the number of $r \times k$ extendably $312$-avoiding ASRs with exactly $d$ nonempty rows (with $0 \le d \le r, k$, and $S_{r,k,0}^{312} = 1$). In~\cite[Section~4.1]{HKL26}, H\"ongesberg, Konvalinka, and Linusson proved that $S_{r,k,d}^{312}$ is uniquely determined by the base cases
+\begin{equation}\label{eq:base}
+  S_{r,k,0}^{312} = 1 \quad (r,k \ge 0), \qquad S_{n,n,n}^{312} = \Sch_{n-1} \quad (n \ge 0, \text{ with } \Sch_{-1} := 1),
+\end{equation}
+together with three recurrence relations:
+\begin{align}
+  S_{r,k,r}^{312} &= S_{r,k-1,r}^{312} + S_{r-1,k-1,r-1}^{312} + \sum_{i=2}^{r} \Sch_{i-2}\, S_{r+1-i,k+1-i,r+1-i}^{312} && (1 \le r < k), \label{eq:prop42}\\
+  S_{r,k,k}^{312} &= \sum_{j=0}^{k} S_{j,k,j}^{312} \binom{r-j-1}{k-j} && (1 \le k < r), \label{eq:prop43}\\
+  S_{r,k,d}^{312} &= S_{r,k-1,d}^{312} + S_{r-1,k-1,d-1}^{312} + \sum_{i=2}^{d} \Sch_{i-2} \left(S_{r+1-i,k+1-i,d+1-i}^{312} - \binom{r-i}{d+1-i}\right) && (1 \le d < r, k). \label{eq:thm44}
+\end{align}
+Based on computational evidence, they conjectured a closed-form expression for $S_{r,k,d}^{312}$~\cite[Conjecture~4.5]{HKL26} and verified it on the square diagonal $r=k=d=n$ via contiguous relations for ${}_2F_1$. In this paper, we prove their conjecture in full generality.
+
+Throughout, we use the standard integer binomial coefficient convention: for any $n \in \mathbb{Z}$ and $m \in \mathbb{Z}$,
+\begin{equation}\label{eq:binom}
+  \binom{n}{m} :=
+  \begin{cases}
+    \dfrac{n(n-1)\cdots(n-m+1)}{m!} & \text{if } m \ge 0, \\
+    0 & \text{if } m < 0,
+  \end{cases}
+\end{equation}
+so that $(1+z)^n = \sum_{m \ge 0} \binom{n}{m} z^m$ in $\mathbb{Q}[[z]]$ for every integer $n \in \mathbb{Z}$ (in particular, $\binom{-1}{0}=1$ when $r=1$). Let $C_n = \frac{1}{n+1}\binom{2n}{n}$ denote the $n$-th Catalan number.
+
+\begin{theorem}[Proof of Conjecture~4.5 of~\cite{HKL26}]\label{thm:main}
+For all integers $r, k, d$ satisfying $0 \le d \le r, k$,
+\begin{equation}\label{eq:conj45}
+\begin{aligned}
+  S_{r,k,d}^{312}
+  &= \sum_{i=1}^{d} 2^{i-1} \binom{k}{i} \left(\binom{r-2}{d-i} - 2\binom{r-2}{d-i-2}\right)
+   + \binom{r}{d} \\
+  &\quad + \sum_{i \ge 0} C_{2i} \binom{r-1+2i}{d-1-2i}
+   + 2 \sum_{i=1}^{d} (-1)^i \binom{r}{d-i}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+Let $S(t) = \sum_{n \ge 0} \Sch_n t^n = \frac{1 - t - \sqrt{1-6t+t^2}}{2t}$ be the generating function of the large Schr\"oder numbers. Our proof yields two immediate generating-function corollaries.
+
+\begin{corollary}[Trivariate Generating Function]\label{cor:trivariate}
+In $\mathbb{Q}[[x,y,z]]$, setting $t := xyz$, we have
+\begin{equation}\label{eq:triv}
+  \sum_{\substack{r,k,d \ge 0 \\ d \le r, k}} S_{r,k,d}^{312}\, x^r y^k z^d
+  = \frac{1 + t S(t)}{2} \left( \frac{1}{\bigl(1 - x\frac{S(t)+1}{2}\bigr)(1 - y S(t))} + \frac{1 - t}{(1 - t - x)(1 - y)} \right).
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[Row-Complete Diagonal Slices]\label{cor:slices}
+For every fixed integer $m \ge 0$, the generating function of the $m$-th superdiagonal of row-complete extendably $312$-avoiding ASRs is
+\begin{equation}\label{eq:slices}
+  \sum_{r \ge 0} S_{r,r+m,r}^{312}\, t^r = \frac{1 + t S(t)}{2} \bigl(S(t)^m + 1\bigr).
+\end{equation}
+In particular:
+\begin{enumerate}
+  \item For $m=0$, $\sum_{r \ge 0} S_{r,r,r}^{312}\, t^r = 1 + t S(t)$, so $S_{r,r,r}^{312} = \Sch_{r-1}$ (\href{https://oeis.org/A006318}{OEIS A006318}).
+  \item For $m=1$, $\sum_{r \ge 0} S_{r,r+1,r}^{312}\, t^r = S(t)$, so $S_{r,r+1,r}^{312} = \Sch_r$ (\href{https://oeis.org/A006318}{OEIS A006318}).
+  \item For $m=2$, $\sum_{r \ge 0} S_{r,r+2,r}^{312}\, t^r = \frac{1+tS(t)}{2}(S(t)^2+1)$, matching the generating function of vertically non-crossing Delannoy paths (\href{https://oeis.org/A268208}{OEIS A268208}, cf.~\cite[Theorem~5.5]{HKL26}).
+\end{enumerate}
+\end{corollary}
+
+\section{Generating Functions and Lagrange Inversion}
+
+Recall that the Catalan generating function $C(u) = \sum_{n \ge 0} C_n u^n = \frac{1 - \sqrt{1-4u}}{2u} \in \mathbb{Q}[[u]]$ has even part
+\begin{equation}\label{eq:cat-even}
+  \sum_{i \ge 0} C_{2i} u^{2i} = \frac{C(u) + C(-u)}{2} = \frac{\sqrt{1+4u} - \sqrt{1-4u}}{4u},
+\end{equation}
+and the large Schr\"oder generating function $S(t) = \frac{1 - t - \sqrt{1-6t+t^2}}{2t} \in \mathbb{Q}[[t]]$ satisfies the quadratic functional equation
+\begin{equation}\label{eq:sch-eq}
+  t S(t)^2 + (t - 1) S(t) + 1 = 0, \qquad\text{equivalently}\qquad S(t) - 1 = t S(t)\bigl(S(t) + 1\bigr).
+\end{equation}
+From~\eqref{eq:sch-eq} we also have $(1 + tS(t))(S(t)+1) = S(t) + 1 + tS(t)^2 + tS(t) = 2S(t)$, hence
+\begin{equation}\label{eq:sch-ratio}
+  \frac{S(t)}{S(t) + 1} = \frac{1 + t S(t)}{2}.
+\end{equation}
+
+For all integers $r, k, d \ge 0$, let $F(r,k,d)$ denote the right-hand side of~\eqref{eq:conj45}.
+
+\begin{lemma}\label{lem:phi}
+For all integers $r, k \ge 0$, the generating function $\Phi_{r,k}(z) := \sum_{d \ge 0} F(r,k,d) z^d \in \mathbb{Q}[[z]]$ is
+\begin{equation}\label{eq:phi}
+  \Phi_{r,k}(z) = (1+z)^{r-2} \left[ \frac{1 - 2z^2}{2} (1+2z)^k + \frac{3 + 2z - \sqrt{1 - 4z - 4z^2}}{4} \right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We sum each of the four terms of $F(r,k,d)$ against $z^d$ in $\mathbb{Q}[[z]]$.
+
+\textbf{First term.} Using~\eqref{eq:binom}, we have $\sum_{i \ge 1} 2^{i-1}\binom{k}{i} z^i = \frac{(1+2z)^k - 1}{2}$ and
+\[
+  \sum_{m \ge 0} \left(\binom{r-2}{m} - 2\binom{r-2}{m-2}\right) z^m = (1+z)^{r-2}(1 - 2z^2),
+\]
+valid for every integer $r \ge 0$ (including $r = 0, 1$). Taking the Cauchy product gives
+\[
+  \sum_{d \ge 0} \left[\sum_{i=1}^{d} 2^{i-1}\binom{k}{i}\left(\binom{r-2}{d-i} - 2\binom{r-2}{d-i-2}\right)\right] z^d
+  = \frac{(1+2z)^k - 1}{2} (1+z)^{r-2}(1 - 2z^2).
+\]
+
+\textbf{Second and fourth terms.} Summing $\binom{r}{d} + 2\sum_{i=1}^d (-1)^i \binom{r}{d-i}$ over $d \ge 0$ yields
+\[
+  (1+z)^r + 2\left(\frac{1}{1+z} - 1\right)(1+z)^r = (1+z)^r \frac{1-z}{1+z} = (1 - z^2)(1+z)^{r-2}.
+\]
+
+\textbf{Third term.} For each $i \ge 0$, we have $\sum_{d \ge 0} \binom{r-1+2i}{d-1-2i} z^d = z^{2i+1}(1+z)^{r-1+2i} = z(1+z)^{r-1} u^{2i}$, where $u := z(1+z)$. By~\eqref{eq:cat-even},
+\[
+  \sum_{d \ge 0} \left[\sum_{i \ge 0} C_{2i} \binom{r-1+2i}{d-1-2i}\right] z^d
+  = z(1+z)^{r-1} \frac{\sqrt{1+4u} - \sqrt{1-4u}}{4u}.
+\]
+Substituting $u = z(1+z)$, we observe the exact square $1 + 4u = 1 + 4z + 4z^2 = (1+2z)^2$, so $\sqrt{1+4u} = 1+2z$ in $\mathbb{Q}[[z]]$, while $1 - 4u = 1 - 4z - 4z^2$. Canceling $z(1+z)$ gives
+\[
+  (1+z)^{r-2} \frac{1 + 2z - \sqrt{1 - 4z - 4z^2}}{4}.
+\]
+
+Finally, adding all four contributions and collecting the $k$-independent coefficient of $(1+z)^{r-2}$,
+\begin{align*}
+  -\frac{1 - 2z^2}{2} + (1 - z^2) + \frac{1 + 2z - \sqrt{1 - 4z - 4z^2}}{4}
+  &= \frac{1}{2} + \frac{1 + 2z - \sqrt{1 - 4z - 4z^2}}{4} \\
+  &= \frac{3 + 2z - \sqrt{1 - 4z - 4z^2}}{4},
+\end{align*}
+which establishes~\eqref{eq:phi}.
+\end{proof}
+
+Notice that the shift $(r,k,d) \mapsto (r+1-i, k+1-i, d+1-i)$ in~\eqref{eq:prop42} and~\eqref{eq:thm44} preserves the differences $p := r - d$ and $q := k - d$. This motivates defining, for fixed integers $p, q \ge 0$, the diagonal generating function
+\[
+  G_{p,q}(t) := \sum_{d \ge 0} F(d+p, d+q, d)\, t^d \in \mathbb{Q}[[t]].
+\]
+
+\begin{lemma}\label{lem:Gpq}
+For all integers $p, q \ge 0$,
+\begin{equation}\label{eq:Gpq}
+  G_{p,q}(t) = \frac{1}{2} \left(\frac{S(t) + 1}{2}\right)^{p-1} S(t)^{q+1} + \frac{1 + t S(t)}{2(1-t)^p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the standard Lagrange--B\"urmann extraction identity: if $\phi(z) \in \mathbb{Q}[[z]]$ satisfies $\phi(0) \neq 0$ and $z(t) \in t\mathbb{Q}[[t]]$ is the unique formal power series satisfying $z(t) = t\,\phi(z(t))$, then for any $H(z) \in \mathbb{Q}[[z]]$,
+\begin{equation}\label{eq:lagrange}
+  \sum_{d \ge 0} \Bigl([z^d]\, H(z)\,\phi(z)^d\Bigr)\, t^d
+  = \frac{H(z(t))}{1 - t\,\phi'(z(t))}
+  = H(z(t)) \cdot \frac{\phi(z(t))}{\phi(z(t)) - z(t)\phi'(z(t))}.
+\end{equation}
+By Lemma~\ref{lem:phi}, setting $r = d+p$ and $k = d+q$ gives
+\[
+  F(d+p, d+q, d) = [z^d]\bigl(H_1(z)\phi_1(z)^d + H_2(z)\phi_2(z)^d\bigr),
+\]
+where $\phi_1(z) = (1+z)(1+2z)$, $\phi_2(z) = 1+z$, and
+\[
+  H_1(z) = \frac{1 - 2z^2}{2}(1+z)^{p-2}(1+2z)^q, \qquad
+  H_2(z) = (1+z)^{p-2} \frac{3 + 2z - \sqrt{1 - 4z - 4z^2}}{4}.
+\]
+
+\textbf{First contribution.} Since $\phi_1(z) = 1 + 3z + 2z^2$, we have
+\[
+  \phi_1(z) - z\phi_1'(z) = (1 + 3z + 2z^2) - z(3 + 4z) = 1 - 2z^2,
+\]
+which cancels the factor $(1 - 2z^2)$ in $H_1(z)$ identically:
+\[
+  H_1(z)\frac{\phi_1(z)}{\phi_1(z) - z\phi_1'(z)} = \frac{1}{2}(1+z)^{p-1}(1+2z)^{q+1}.
+\]
+Let $z_1(t) \in t\mathbb{Q}[[t]]$ solve $z_1 = t(1+z_1)(1+2z_1)$, and set $W(t) := 1 + 2z_1(t)$. Then $z_1 = \frac{W-1}{2}$ and $1 + z_1 = \frac{W+1}{2}$, so $W(0) = 1$ and $\frac{W-1}{2} = t\frac{W+1}{2}W$, i.e., $W - 1 = tW(W+1)$. By uniqueness of the formal power series solution to~\eqref{eq:sch-eq}, $W(t) = S(t)$. Thus $1 + 2z_1(t) = S(t)$, $1 + z_1(t) = \frac{S(t)+1}{2}$, and~\eqref{eq:lagrange} gives
+\[
+  \sum_{d \ge 0} \bigl([z^d]\, H_1(z)\phi_1(z)^d\bigr) t^d
+  = \frac{1}{2} \left(\frac{S(t)+1}{2}\right)^{p-1} S(t)^{q+1}.
+\]
+
+\textbf{Second contribution.} For $\phi_2(z) = 1+z$, we have $\phi_2(z) - z\phi_2'(z) = 1$, and $z_2 = t(1+z_2)$ yields $z_2(t) = \frac{t}{1-t}$ and $1 + z_2(t) = \frac{1}{1-t}$. Moreover,
+\[
+  3 + 2z_2(t) = \frac{3-t}{1-t}, \qquad
+  1 - 4z_2(t) - 4z_2(t)^2 = \frac{(1-t)^2 - 4t(1-t) - 4t^2}{(1-t)^2} = \frac{1 - 6t + t^2}{(1-t)^2}.
+\]
+Extracting the square root in $\mathbb{Q}[[t]]$ gives $\sqrt{1 - 4z_2(t) - 4z_2(t)^2} = \frac{\sqrt{1 - 6t + t^2}}{1-t}$. Substituting into~\eqref{eq:lagrange} and using $1 - t - \sqrt{1-6t+t^2} = 2t S(t)$ yields
+\[
+  \sum_{d \ge 0} \bigl([z^d]\, H_2(z)\phi_2(z)^d\bigr) t^d
+  = \left(\frac{1}{1-t}\right)^{p-1} \frac{3 - t - \sqrt{1 - 6t + t^2}}{4(1-t)}
+  = \frac{2 + 2t S(t)}{4(1-t)^p}
+  = \frac{1 + t S(t)}{2(1-t)^p}.
+\]
+Adding both contributions gives~\eqref{eq:Gpq}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Corollaries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Because the base cases~\eqref{eq:base} and recurrences~\eqref{eq:prop42}--\eqref{eq:thm44} uniquely determine $S_{r,k,d}^{312}$ for all $0 \le d \le r, k$, it suffices to show that $F(r,k,d)$ satisfies~\eqref{eq:base}--\eqref{eq:thm44}.
+
+\textbf{1. Base cases~\eqref{eq:base}.}
+When $d = 0$, every sum in~\eqref{eq:conj45} is empty except $\binom{r}{0} = 1$, so $F(r,k,0) = 1$ for all $r, k \ge 0$. When $r = k = d = n$, we have $p = q = 0$; by Lemma~\ref{lem:Gpq} and~\eqref{eq:sch-ratio},
+\[
+  G_{0,0}(t) = \frac{S(t)}{S(t)+1} + \frac{1 + t S(t)}{2} = \frac{1 + t S(t)}{2} + \frac{1 + t S(t)}{2} = 1 + t S(t) = 1 + \sum_{n \ge 1} \Sch_{n-1}\, t^n,
+\]
+so $F(n,n,n) = \Sch_{n-1}$ for all $n \ge 0$.
+
+\textbf{2. Unified verification of Proposition~4.2~\eqref{eq:prop42} and Theorem~4.4~\eqref{eq:thm44}.}
+Fix any integers $p \ge 0$ and $q \ge 1$, and write $r = d+p$, $k = d+q$. Setting $j = i-2$ in the sums of~\eqref{eq:prop42} and~\eqref{eq:thm44}, note that when $p = 0$ we have $\binom{d-2-j}{d-1-j} = 0$ for every $0 \le j \le d-2$. Consequently,~\eqref{eq:prop42} (case $p = 0$) and~\eqref{eq:thm44} (case $p \ge 1$) are simultaneously equivalent, for all $d \ge 1$, to
+\begin{multline*}
+  F(d+p,d+q,d) - F(d+p,d+q-1,d) = F(d-1+p,d-1+q,d-1) \\
+  + \sum_{j=0}^{d-2} \Sch_j \left(F(d-1-j+p,d-1-j+q,d-1-j) - \binom{d-2-j+p}{d-1-j}\right).
+\end{multline*}
+At $d = 0$, the left-hand side is $F(p,q,0) - F(p,q-1,0) = 1 - 1 = 0$. Multiplying by $t^d$ and summing over $d \ge 1$, and using $\sum_{m \ge 1} \binom{m+p-1}{m} t^m = (1-t)^{-p} - 1$ (valid for all $p \ge 0$), the identity above is equivalent in $\mathbb{Q}[[t]]$ to
+\[
+  G_{p,q}(t) - G_{p,q-1}(t)
+  = t G_{p,q}(t) + t S(t)\bigl(G_{p,q}(t) - 1\bigr) - t S(t)\bigl((1-t)^{-p} - 1\bigr)
+  = t\bigl(1 + S(t)\bigr) G_{p,q}(t) - \frac{t S(t)}{(1-t)^p}.
+\]
+Let $P_{p,q}(t) := \frac{1}{2}\bigl(\frac{S(t)+1}{2}\bigr)^{p-1} S(t)^{q+1}$ be the first term of~\eqref{eq:Gpq}. By Lemma~\ref{lem:Gpq} and~\eqref{eq:sch-eq},
+\[
+  G_{p,q}(t) - G_{p,q-1}(t)
+  = \frac{1}{2}\left(\frac{S+1}{2}\right)^{p-1} S^q (S - 1)
+  = \frac{1}{2}\left(\frac{S+1}{2}\right)^{p-1} S^q \cdot t S(S+1)
+  = t(1+S)\, P_{p,q}(t).
+\]
+On the other hand, substituting~\eqref{eq:Gpq} into the right-hand side yields
+\[
+  t(1+S) G_{p,q}(t) - \frac{t S}{(1-t)^p}
+  = t(1+S)\, P_{p,q}(t) + \frac{t}{(1-t)^p}\left[\frac{(1+S)(1+tS)}{2} - S\right].
+\]
+By~\eqref{eq:sch-eq}, $(1+S)(1+tS) - 2S = tS^2 + (t-1)S + 1 = 0$, so the bracket vanishes identically. Extracting $[t^d]$ proves both~\eqref{eq:prop42} ($p=0$) and~\eqref{eq:thm44} ($p \ge 1$).
+
+\textbf{3. Verification of Proposition~4.3~\eqref{eq:prop43}.}
+Writing $r = k + p$ with $p \ge 1$, we must show that for all $p \ge 1$ and $k \ge 0$,
+\[
+  F(k+p, k, k) = \sum_{j=0}^{k} F(j, k, j) \binom{k + p - j - 1}{k - j}.
+\]
+Multiply both sides by $x^p t^k$ and sum over $p \ge 1$ and $k \ge 0$ in $\mathbb{Q}[[t, x]]$. By Lemma~\ref{lem:Gpq}, the left-hand side is
+\[
+  \sum_{p \ge 1} G_{p,0}(t)\, x^p
+  = \frac{1}{2} S \sum_{p \ge 1} \left(\frac{S+1}{2}\right)^{p-1} x^p
+  + \frac{1 + tS}{2} \sum_{p \ge 1} \left(\frac{x}{1-t}\right)^p
+  = \frac{x S}{2 - x(S+1)} + \frac{x(1 + tS)}{2(1 - t - x)}.
+\]
+For the right-hand side, set $m := k - j \ge 0$. Since $\sum_{p \ge 1} \binom{p+m-1}{m} x^p = \frac{x}{(1-x)^{m+1}}$ for every $m \ge 0$, we obtain
+\[
+  \sum_{j \ge 0} \sum_{m \ge 0} F(j, j+m, j)\, t^{j+m} \frac{x}{(1-x)^{m+1}}
+  = \frac{x}{1-x} \sum_{m \ge 0} G_{0,m}(t) \left(\frac{t}{1-x}\right)^m.
+\]
+By Lemma~\ref{lem:Gpq}, $G_{0,m}(t) = \frac{S}{S+1} S^m + \frac{1+tS}{2}$, so summing the two geometric series in $m \ge 0$ gives
+\[
+  \frac{x}{1-x} \left[ \frac{S}{S+1} \cdot \frac{1}{1 - \frac{tS}{1-x}} + \frac{1+tS}{2} \cdot \frac{1}{1 - \frac{t}{1-x}} \right]
+  = \frac{x S}{(S+1)(1 - x - tS)} + \frac{x(1+tS)}{2(1 - t - x)}.
+\]
+The second terms match identically. For the first denominators,~\eqref{eq:sch-eq} gives $S - tS^2 - tS = 1$, whence
+\[
+  (S+1)(1 - x - tS) = (S + 1 - tS^2 - tS) - x(S+1) = 2 - x(S+1).
+\]
+Thus both sides agree identically in $\mathbb{Q}[[t, x]]$. Extracting $[x^p t^k]$ proves~\eqref{eq:prop43}.
+
+By induction on $(r+k, d)$, $S_{r,k,d}^{312} = F(r,k,d)$ for all $0 \le d \le r, k$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:trivariate} and~\ref{cor:slices}]
+Setting $p = r-d \ge 0$, $q = k-d \ge 0$, and $t = xyz$, Theorem~\ref{thm:main}, Lemma~\ref{lem:Gpq}, and~\eqref{eq:sch-ratio} yield
+\begin{align*}
+  \sum_{\substack{r,k,d \ge 0 \\ d \le r, k}} S_{r,k,d}^{312}\, x^r y^k z^d
+  &= \sum_{p \ge 0} \sum_{q \ge 0} G_{p,q}(t)\, x^p y^q \\
+  &= \frac{S}{S+1} \sum_{p \ge 0} \left(x\frac{S+1}{2}\right)^p \sum_{q \ge 0} (yS)^q
+   + \frac{1+tS}{2} \sum_{p \ge 0} \left(\frac{x}{1-t}\right)^p \sum_{q \ge 0} y^q \\
+  &= \frac{1+tS}{2} \left( \frac{1}{\bigl(1 - x\frac{S+1}{2}\bigr)(1 - yS)} + \frac{1-t}{(1 - t - x)(1 - y)} \right).
+\end{align*}
+For Corollary~\ref{cor:slices}, setting $p = 0$ and $q = m$ in~\eqref{eq:Gpq} and applying~\eqref{eq:sch-ratio} directly gives
+\[
+  G_{0,m}(t) = \frac{S(t)}{S(t)+1} S(t)^m + \frac{1 + t S(t)}{2} = \frac{1 + t S(t)}{2} \bigl(S(t)^m + 1\bigr).
+\]
+For $m = 0$, $G_{0,0}(t) = 1 + tS(t)$. For $m = 1$,~\eqref{eq:sch-ratio} gives $G_{0,1}(t) = \frac{1+tS(t)}{2}(S(t)+1) = S(t)$. For $m = 2$, substituting $S(t) = \frac{1-t-\sqrt{1-6t+t^2}}{2t}$ and rationalizing yields
+\[
+  G_{0,2}(t) = \frac{(t-1)(-1 + 3t + \sqrt{1-6t+t^2})}{t^2(3 - t + \sqrt{1-6t+t^2})},
+\]
+which coincides with the generating function of \href{https://oeis.org/A268208}{OEIS A268208}~\cite{PR19,OEIS}.
+\end{proof}
+
+\section{Computational Verification}
+
+Every step of the proof and all corollaries were independently verified in Python and SymPy using a self-contained verification script (\texttt{verify\_asr312.py}) archived at \url{https://github.com/hapybeing/asr-312-conjecture-proof}:
+\begin{itemize}
+  \item \textbf{Recurrence vs.\ closed form:} Exact integer agreement $S_{r,k,d}^{312} = F(r,k,d)$ across all $3{,}311$ triples $(r,k,d)$ with $0 \le d \le r, k \le 20$.
+  \item \textbf{Symbolic proofs:} Exact symbolic zero-difference checks in SymPy for Lemmas~\ref{lem:phi} and~\ref{lem:Gpq}, the base case $G_{0,0}(t) = 1 + tS(t)$, Propositions~4.2 and~4.3, Theorem~4.4, and Corollaries~\ref{cor:trivariate} and~\ref{cor:slices}.
+  \item \textbf{First-principles matrix enumeration:} Backtracking enumeration of all $n \times n$ $312$-avoiding ASMs for $n = 1, \dots, 5$ ($1, 2, 6, 22, 90$) and all upper-left $r \times k$ ASR corners for $r + k \le 5$ ($23$ triples), matching~\eqref{eq:conj45} identically.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Sample values of row-complete slices $S_{r,r+m,r}^{312}$ generated by Corollary~\ref{cor:slices} ($r = 0, \dots, 6$).}
+\label{tab:slices}
+\begin{tabular}{@{}clrrrrrrr@{}}
+\toprule
+$m$ & Generating function $G_{0,m}(t)$ & $r=0$ & $r=1$ & $r=2$ & $r=3$ & $r=4$ & $r=5$ & $r=6$ \\
+\midrule
+$0$ & $1 + tS(t)$ (\href{https://oeis.org/A006318}{A006318}) & $1$ & $1$ & $2$ & $6$ & $22$ & $90$ & $394$ \\
+$1$ & $S(t)$ (\href{https://oeis.org/A006318}{A006318}) & $1$ & $2$ & $6$ & $22$ & $90$ & $394$ & $1806$ \\
+$2$ & $\frac{1+tS(t)}{2}(S(t)^2+1)$ (\href{https://oeis.org/A268208}{A268208}) & $1$ & $3$ & $12$ & $52$ & $236$ & $1108$ & $5340$ \\
+$3$ & $\frac{1+tS(t)}{2}(S(t)^3+1)$ & $1$ & $4$ & $20$ & $100$ & $500$ & $2516$ & $12780$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{HKL26}
+H.~H\"ongesberg, M.~Konvalinka, and S.~Linusson,
+\emph{Pattern avoidance in alternating sign rectangles I: Extended avoidance},
+\href{https://arxiv.org/abs/2610.07442}{arXiv:2610.07442 [math.CO]} (October 5, 2026).
+
+\bibitem{JL07}
+R.~Johansson and S.~Linusson,
+\emph{Pattern avoidance in alternating sign matrices},
+Ann.\ Comb.\ \textbf{11} (2007), no.~3--4, 471--480.
+
+\bibitem{OEIS}
+OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A006318}{A006318}, \href{https://oeis.org/A108891}{A108891}, \href{https://oeis.org/A268208}{A268208} (2026).
+
+\bibitem{PR19}
+R.~Pan and J.~B.~Remmel,
+\emph{Paired patterns in lattice paths},
+in \emph{Lattice Path Combinatorics and Applications}, Dev.\ Math., Vol.~58, Springer (2019), pp.~382--418.
+
+\end{thebibliography}
+
+\end{document}

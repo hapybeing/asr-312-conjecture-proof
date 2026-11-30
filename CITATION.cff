@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification code, please cite it as below."
+type: software
+title: "Proof of the Closed-Form Enumeration Conjecture for Extendably 312-Avoiding Alternating Sign Rectangles"
+authors:
+  - family-names: "Kumar"
+    given-names: "Gaurang"
+    email: "gaurangk.inbox@gmail.com"
+date-released: "2026-11-30"
+version: "1.0.0"
+repository-code: "https://github.com/hapybeing/asr-312-conjecture-proof"
+license: MIT
+keywords:
+  - alternating sign rectangles
+  - alternating sign matrices
+  - pattern avoidance
+  - Schroder numbers
+  - Lagrange inversion
+  - OEIS A006318
+  - OEIS A268208
+references:
+  - type: article
+    authors:
+      - family-names: "Höngesberg"
+        given-names: "Hans"
+      - family-names: "Konvalinka"
+        given-names: "Matjaž"
+      - family-names: "Linusson"
+        given-names: "Svante"
+    title: "Pattern avoidance in alternating sign rectangles I: Extended avoidance"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2610.07442"

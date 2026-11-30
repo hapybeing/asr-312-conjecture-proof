@@ -1,0 +1,31 @@
+{
+  "title": "Proof of the Closed-Form Enumeration Conjecture for Extendably 312-Avoiding Alternating Sign Rectangles",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Complete proof of Conjecture 4.5 of Hongesberg, Konvalinka, and Linusson (arXiv:2610.07442, 2026) enumerating extendably 312-avoiding alternating sign rectangles of size r x k with d nonempty rows, together with the exact trivariate generating function, row-complete slice generating functions (unifying OEIS A006318 and A268208), and an independent Python/SymPy and first-principles brute-force verification suite.",
+  "creators": [
+    {
+      "name": "Kumar, Gaurang"
+    }
+  ],
+  "keywords": [
+    "alternating sign rectangles",
+    "alternating sign matrices",
+    "pattern avoidance",
+    "Schroder numbers",
+    "Lagrange inversion",
+    "generating functions",
+    "OEIS A006318",
+    "OEIS A268208",
+    "arXiv:2610.07442"
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.07442",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}

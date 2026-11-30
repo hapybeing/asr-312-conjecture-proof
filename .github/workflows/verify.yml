@@ -1,0 +1,45 @@
+name: Verify Proof and Build Preprint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-sympy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install SymPy
+        run: pip install sympy
+
+      - name: Run symbolic and brute-force verification suite
+        run: python3 verify_asr312.py
+
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX preprint
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: proof_asr312_conj45.tex
+          compiler: pdflatex
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof_asr312_conj45-pdf
+          path: proof_asr312_conj45.pdf
